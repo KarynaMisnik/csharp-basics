@@ -18,3 +18,4 @@ LambdaEx.Run();
 Doorbell.Run();
 TemperatureSensor.Run();
 Filtering.Run();
+Ordering.Run();

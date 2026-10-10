@@ -22,9 +22,3 @@ public class Filtering
     }
 }
 
-/*
-Using Where() and lambda expressions:
-1. Filter and print all numbers smaller than 10.
-2. Filter and print all even numbers.
-Hint: To check whether a number is even, use n % 2 == 0.
-*/
