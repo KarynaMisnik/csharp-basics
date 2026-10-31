@@ -15,3 +15,4 @@ DelegatesAction.Run();
 DelegatesFunc.Run();
 LambdaEx.Run();
 Doorbell.Run();
+TemperatureSensor.Run();
