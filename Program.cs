@@ -1,6 +1,7 @@
 ﻿using CsharpBasics.Exercises.DelegatesEx;
 using CsharpBasics.Exercises.InheritanceEx;
 using CsharpBasics.Exercises.DelegatesParam;
+using CsharpBasics.Exercises.LambdaEx;
 
 
 
@@ -11,3 +12,4 @@ DelegatesEx.Run(); // Exercise Folder DelegetesEx
 DelegatesParam.Run();
 DelegatesAction.Run();
 DelegatesFunc.Run();
+LambdaEx.Run();
