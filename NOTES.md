@@ -43,6 +43,7 @@
   - [3. Step-by-Step Execution](#step-by-step-execution)
   - [4. Why Is base(name) Necessary?](#why-is-base-necessary)
   - [5. Key Concepts](#key-concepts)
+- [Intefaces](#interfaces)
 
 ### Console Project Structure
 
@@ -85,14 +86,14 @@ Contains project settings and dependencies (additional packages).<br>
 </Project>
 ```
 
-| Setting | Purpose |
-|---|---|
-| `Project Sdk="Microsoft.NET.Sdk"` | Uses the standard .NET SDK to build the project. |
-| `PropertyGroup` | Groups project settings together. |
-| `OutputType=Exe` | Builds a runnable application. |
-| `TargetFramework=net10.0` | Targets .NET 10. |
-| `ImplicitUsings=enable` | Automatically imports common namespaces. |
-| `Nullable=enable` | Enables compiler checks for possible null reference problems. |
+| Setting                           | Purpose                                                       |
+| --------------------------------- | ------------------------------------------------------------- |
+| `Project Sdk="Microsoft.NET.Sdk"` | Uses the standard .NET SDK to build the project.              |
+| `PropertyGroup`                   | Groups project settings together.                             |
+| `OutputType=Exe`                  | Builds a runnable application.                                |
+| `TargetFramework=net10.0`         | Targets .NET 10.                                              |
+| `ImplicitUsings=enable`           | Automatically imports common namespaces.                      |
+| `Nullable=enable`                 | Enables compiler checks for possible null reference problems. |
 
 **Remember:** `.csproj` configures the project, while `Program.cs` contains the code we want to execute.
 
@@ -139,8 +140,8 @@ The package manager for .NET, used to install, update, and manage libraries and 
 
 ### <code>var</code> in C#
 
-In C#, you can declare a variable using an <ins>explicit</ins> type 
-(int, string, double, etc.) or use <code>var</code>, which lets the compiler 
+In C#, you can declare a variable using an <ins>explicit</ins> type
+(int, string, double, etc.) or use <code>var</code>, which lets the compiler
 determine the type automatically.
 
 C#'s var does not make a variable **dynamically** typed.
@@ -156,7 +157,7 @@ int age = 25;
 
 Use <code>var</code> when the type is obvious from the assigned value, especially when creating objects:
 
-``` 
+```
 var names = new List<string>();
 ```
 
@@ -210,13 +211,13 @@ Console.WriteLine($"Hello, {name}! You are {age} years old.");
 
 ### Arrays vs List<T>
 
-| Feature | Array | `List<T>` |
-|---|---|---|
-| Size | Fixed | Dynamic |
-| Access by index | `numbers[0]` | `numbers[0]` |
-| Number of elements | `.Length` | `.Count` |
+| Feature             | Array                        | `List<T>`             |
+| ------------------- | ---------------------------- | --------------------- |
+| Size                | Fixed                        | Dynamic               |
+| Access by index     | `numbers[0]`                 | `numbers[0]`          |
+| Number of elements  | `.Length`                    | `.Count`              |
 | Add/remove elements | No built-in resizing methods | `.Add()`, `.Remove()` |
-| Example | `string[]` | `List<string>` |
+| Example             | `string[]`                   | `List<string>`        |
 
 ### Classes: fields, properties, constructor
 
@@ -253,18 +254,17 @@ Console.WriteLine(person.Name); // Anna
 
 #### Key differences
 
-| Concept | Purpose |
-|---|---|
-| Field | Stores data inside a class |
-| Property | Provides access to data, optionally with validation or other logic |
-| Constructor | Initializes an object when it is created |
-| `this` | Refers to the current object |
-| `new` | Creates a new object |
+| Concept     | Purpose                                                            |
+| ----------- | ------------------------------------------------------------------ |
+| Field       | Stores data inside a class                                         |
+| Property    | Provides access to data, optionally with validation or other logic |
+| Constructor | Initializes an object when it is created                           |
+| `this`      | Refers to the current object                                       |
+| `new`       | Creates a new object                                               |
 
 **Remember:** An auto-property (`{ get; set; }`) automatically creates a hidden field, so you don't need to declare one manually.
 
 ### Built-in Classes: Console and Object
-
 
 C# uses the word **object** in two different ways:
 
@@ -292,12 +292,12 @@ Person anna = new Person();
 
 Both are built-in .NET classes, but their methods are used differently.
 
-| `Console` | `Object` |
-|---|---|
+| `Console`                           | `Object`                                 |
+| ----------------------------------- | ---------------------------------------- |
 | Provides input/output functionality | Provides basic functionality for objects |
-| `WriteLine()` is a static method | `ToString()` is an instance method |
-| Called using the class name | Called using an object reference |
-| `Console.WriteLine("Hello");` | `anna.ToString();` |
+| `WriteLine()` is a static method    | `ToString()` is an instance method       |
+| Called using the class name         | Called using an object reference         |
+| `Console.WriteLine("Hello");`       | `anna.ToString();`                       |
 
 #### Why can we call `anna.ToString()`?
 
@@ -377,6 +377,7 @@ Person anna = new Person("Anna");
 ```
 
 Here:
+
 - `string name` is a **parameter** in the constructor declaration.
 - `"Anna"` is an **argument** passed when calling it.
 - `Name = name` assigns the argument's value to the property.
@@ -405,11 +406,11 @@ The final value is `"Kate"`.
 
 **Constructor vs Setter**
 
-| Constructor | Setter |
-|---|---|
-| Runs during object creation | Runs when a property is assigned |
-| Initializes the object | Changes a property value |
-| Called through `new Person(...)` | Used through `anna.Name = ...` |
+| Constructor                      | Setter                           |
+| -------------------------------- | -------------------------------- |
+| Runs during object creation      | Runs when a property is assigned |
+| Initializes the object           | Changes a property value         |
+| Called through `new Person(...)` | Used through `anna.Name = ...`   |
 
 #### 4. Objects and References
 
@@ -484,20 +485,20 @@ Console.WriteLine(anna.ToString()); // Anna
 
 #### 6. Key Concepts Summary
 
-| Concept | Purpose |
-|---|---|
-| Class | Blueprint for objects |
-| Object | Instance of a class |
-| `new` | Creates a new object |
-| Constructor | Initializes an object during creation |
-| Parameter | Variable declared in a constructor or method |
-| Argument | Actual value supplied when calling it |
-| Property | Provides access to a value through `get` and optionally `set` |
-| Setter | Assigns a value to a property |
-| Reference | Identifies an existing object |
-| `Object` | Built-in base class for C# classes |
-| `ToString()` | Returns a string representation of an object |
-| `override` | Replaces an inherited method's implementation for the derived class |
+| Concept      | Purpose                                                             |
+| ------------ | ------------------------------------------------------------------- |
+| Class        | Blueprint for objects                                               |
+| Object       | Instance of a class                                                 |
+| `new`        | Creates a new object                                                |
+| Constructor  | Initializes an object during creation                               |
+| Parameter    | Variable declared in a constructor or method                        |
+| Argument     | Actual value supplied when calling it                               |
+| Property     | Provides access to a value through `get` and optionally `set`       |
+| Setter       | Assigns a value to a property                                       |
+| Reference    | Identifies an existing object                                       |
+| `Object`     | Built-in base class for C# classes                                  |
+| `ToString()` | Returns a string representation of an object                        |
+| `override`   | Replaces an inherited method's implementation for the derived class |
 
 **Remember:**
 
@@ -508,12 +509,12 @@ Console.WriteLine(anna.ToString()); // Anna
 
 ### Inheritance and Polymorphism
 
-| Concept | Meaning | Example |
-|---|---|---|
+| Concept           | Meaning                                                                    | Example                           |
+| ----------------- | -------------------------------------------------------------------------- | --------------------------------- |
 | **Encapsulation** | Controls access to an object's data using properties and access modifiers. | `private`, `public`, `get`, `set` |
-| **Inheritance** | A class inherits members from another class. | `class Dog : Animal` |
-| **Polymorphism** | Different object types can respond differently to the same method call. | `animal.MakeSound()` |
-| **Abstraction** | Hides implementation details and exposes essential functionality. | `abstract class`, `interface` |
+| **Inheritance**   | A class inherits members from another class.                               | `class Dog : Animal`              |
+| **Polymorphism**  | Different object types can respond differently to the same method call.    | `animal.MakeSound()`              |
+| **Abstraction**   | Hides implementation details and exposes essential functionality.          | `abstract class`, `interface`     |
 
 ### 1. Inheritance — "is a"
 
@@ -590,8 +591,8 @@ This defines what derived classes must implement without specifying how.
 
 ### Key Difference
 
-- **Inheritance:** What a class *is* and what it inherits.
-- **Polymorphism:** How different objects *behave* through a common type.
+- **Inheritance:** What a class _is_ and what it inherits.
+- **Polymorphism:** How different objects _behave_ through a common type.
 - **Encapsulation:** Who can access or modify data.
 - **Abstraction:** What functionality is exposed without requiring knowledge of its implementation.
 
@@ -601,14 +602,14 @@ This defines what derived classes must implement without specifying how.
 
 Access modifiers control **where classes, methods, fields, and properties can be accessed**.
 
-| Modifier | Accessible from |
-|---|---|
-| `public` | Anywhere the type is accessible |
-| `private` | Only within the declaring class |
-| `protected` | Within the declaring class and derived classes |
-| `internal` | Within the same assembly (usually the same project) |
+| Modifier             | Accessible from                                          |
+| -------------------- | -------------------------------------------------------- |
+| `public`             | Anywhere the type is accessible                          |
+| `private`            | Only within the declaring class                          |
+| `protected`          | Within the declaring class and derived classes           |
+| `internal`           | Within the same assembly (usually the same project)      |
 | `protected internal` | Same assembly **or** derived classes in other assemblies |
-| `private protected` | Same class or derived classes within the same assembly |
+| `private protected`  | Same class or derived classes within the same assembly   |
 
 ### 1. Public
 
@@ -724,24 +725,24 @@ public class Product
 
 ### 2. Understanding the syntax
 
-| Code | Meaning |
-|---|---|
-| `public class Product` | A class accessible from other classes |
-| `private double _price` | Private field storing the actual price |
-| `public double Price` | Public property controlling access to `_price` |
-| `get => _price` | Returns the stored price |
-| `set` | Runs when assigning a new price |
-| `value` | Special variable containing the value being assigned |
-| `if (value < 0)` | Checks whether the new price is negative |
-| `throw` | Raises an exception and stops the assignment |
-| `_price = value` | Stores the new value if validation succeeds |
+| Code                    | Meaning                                              |
+| ----------------------- | ---------------------------------------------------- |
+| `public class Product`  | A class accessible from other classes                |
+| `private double _price` | Private field storing the actual price               |
+| `public double Price`   | Public property controlling access to `_price`       |
+| `get => _price`         | Returns the stored price                             |
+| `set`                   | Runs when assigning a new price                      |
+| `value`                 | Special variable containing the value being assigned |
+| `if (value < 0)`        | Checks whether the new price is negative             |
+| `throw`                 | Raises an exception and stops the assignment         |
+| `_price = value`        | Stores the new value if validation succeeds          |
 
 ### 3. Why `_price` and `Price`?
 
 These are two different members:
 
-- **`_price`** is a private *field*. It stores the data.
-- **`Price`** is a public *property*. It controls access to the field.
+- **`_price`** is a private _field_. It stores the data.
+- **`Price`** is a public _property_. It controls access to the field.
 
 The `_` prefix is a common naming convention for private fields. It is not a special C# operator.
 
@@ -899,11 +900,11 @@ An `init` property can also be assigned inside a constructor.
 
 ### `private set` vs `init`
 
-| `private set` | `init` |
-|---|---|
-| Can be changed by methods inside the class | Normally assigned only during initialization |
-| Outside code can read but not modify it | Outside code can initialize it if `init` is public |
-| Useful for internally controlled changes | Useful for values intended to remain unchanged |
+| `private set`                              | `init`                                             |
+| ------------------------------------------ | -------------------------------------------------- |
+| Can be changed by methods inside the class | Normally assigned only during initialization       |
+| Outside code can read but not modify it    | Outside code can initialize it if `init` is public |
+| Useful for internally controlled changes   | Useful for values intended to remain unchanged     |
 
 ## 3. Computed Property — `=>`
 
@@ -963,13 +964,13 @@ The default value is applied when a new object is initialized.
 
 ## 5. Summary
 
-| Property pattern | Can read outside? | Can change after creation? |
-|---|---|---|
-| `get; set;` | Yes | Yes |
-| `get; private set;` | Yes | Yes, from inside the class |
-| `get; init;` | Yes | Normally no |
-| `Age => ...` | Yes | No direct assignment |
-| `get; set; = true;` | Yes | Yes |
+| Property pattern    | Can read outside? | Can change after creation? |
+| ------------------- | ----------------- | -------------------------- |
+| `get; set;`         | Yes               | Yes                        |
+| `get; private set;` | Yes               | Yes, from inside the class |
+| `get; init;`        | Yes               | Normally no                |
+| `Age => ...`        | Yes               | No direct assignment       |
+| `get; set; = true;` | Yes               | Yes                        |
 
 ### Key Takeaways
 
@@ -980,7 +981,7 @@ The default value is applied when a new object is initialized.
 - **`=>`** — provides a shorter expression-based implementation.
 - **`= true`** — initializes a property with a default value.
 
-**Remember:** `private set` controls *who* can modify a property, while `init` primarily controls *when* it can be initialized.
+**Remember:** `private set` controls _who_ can modify a property, while `init` primarily controls _when_ it can be initialized.
 
 ### Static Members
 
@@ -990,7 +991,7 @@ The `static` keyword means a member belongs to the **class itself**, rather than
 
 Static members can be fields, properties, or methods.
 
- **Static Properties — Shared Data**
+**Static Properties — Shared Data**
 
 ```csharp
 public class Person
@@ -1061,12 +1062,12 @@ This method is both `static` and pure.
 
 **Static vs. Instance Members**
 
-| Instance | Static |
-|---|---|
-| Belongs to an object | Belongs to the class |
-| Access: `anna.Name` | Access: `Person.PersonCount` |
-| Each object has its own instance data | Static data is shared |
-| Usually requires an object | No object required |
+| Instance                              | Static                       |
+| ------------------------------------- | ---------------------------- |
+| Belongs to an object                  | Belongs to the class         |
+| Access: `anna.Name`                   | Access: `Person.PersonCount` |
+| Each object has its own instance data | Static data is shared        |
+| Usually requires an object            | No object required           |
 
 **When to Use `static`**
 
@@ -1206,7 +1207,7 @@ Breed = "Beagle"
 Dog object is ready
 ```
 
-*This illustrates constructor-body execution. The runtime also performs object allocation and field initialization.*
+_This illustrates constructor-body execution. The runtime also performs object allocation and field initialization._
 
 ## 4. Why Is `base(name)` Necessary?
 
@@ -1230,15 +1231,15 @@ If the parent class has an accessible parameterless constructor, C# can call it 
 
 ## 5. Key Concepts
 
-| Term | Meaning |
-|---|---|
-| Base class | Parent class (`Animal`) |
-| Derived class | Child class (`Dog`) |
-| Inheritance | One class derives from another |
-| `base(name)` | Calls a parent constructor |
-| Parameter | Variable in a constructor definition (`name`) |
-| Argument | Actual value passed (`"Buddy"`) |
-| Initialization | Assigning an initial value |
+| Term           | Meaning                                       |
+| -------------- | --------------------------------------------- |
+| Base class     | Parent class (`Animal`)                       |
+| Derived class  | Child class (`Dog`)                           |
+| Inheritance    | One class derives from another                |
+| `base(name)`   | Calls a parent constructor                    |
+| Parameter      | Variable in a constructor definition (`name`) |
+| Argument       | Actual value passed (`"Buddy"`)               |
+| Initialization | Assigning an initial value                    |
 
 ## Remember
 
@@ -1251,3 +1252,42 @@ In our example:
 3. The completed `Dog` object contains both properties.
 
 `base(...)` is used to call a parent constructor, while `this(...)` can be used to call another constructor in the same class.
+
+## Intefaces
+
+An interface defines **what** <ins>(contract)</ins> a class must provide, without necessarily defining how it does it.
+
+Example of a simple interface:<br>
+
+```c#
+public interface IAnimal
+{
+    void MakeSound();
+}
+```
+
+Here we define a **contract** requiring a method called <code>MakeSound()</code>.
+
+Two classes implementing this interface:
+
+```c#
+public class Dog : IAnimal
+{
+    public void MakeSound()
+    {
+        Console.WriteLine("Woof");
+    }
+}
+```
+
+```c#
+public class Cat : IAnimal
+{
+    public void MakeSound()
+    {
+        Console.WriteLine("Meow");
+    }
+}
+```
+
+> Both classes implement the same contract, but each provides its own implementation.

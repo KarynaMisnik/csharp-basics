@@ -6,20 +6,6 @@ A collection of C# exercises completed while learning C# and .NET.
 
 - .NET SDK 10
 
-## Project Structure
-
-```text
-csharp-basics/
-├── Program.cs
-├── Exercises/
-│   └── PersonEx/
-│       ├── Person.cs
-│       └── PersonEx.cs
-├── CsharpBasics.Tests/
-│   └── UnitTest1.cs
-└── CsharpBasics.csproj
-```
-
 ## Running the Application
 
 Open a terminal in the project root:
@@ -62,7 +48,7 @@ Add to `CsharpBasics.csproj`:
 </ItemGroup>
 ```
 
-*These setup steps are needed only when creating the test project. They do not need to be repeated after cloning a repository that already includes the configuration.*
+_These setup steps are needed only when creating the test project. They do not need to be repeated after cloning a repository that already includes the configuration._
 
 ### Running Tests
 
