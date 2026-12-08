@@ -26,13 +26,3 @@ public class DelegatesParam
 
 }
 
-
-/*
-Try creating another delegate called Operation that:
-- Returns void.
-- Accepts two int parameters.
-Create two matching methods:
-- Add — prints the sum of two numbers.
-- Multiply — prints the product of two numbers.
-Use your delegate to execute both methods with numbers 5 and 3.
-*/
